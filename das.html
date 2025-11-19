@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Dashboard ROG Felino</title>
+</head>
+
+<body>
+    <div class="layout">
+        <header class="header">
+  <div class="header-content">
+  <h1 class="neon-title">El Rincón Felino de Luna</h1>
+
+    <img 
+      src="unnamed.jpg" 
+      alt="Logo Felino" 
+      class="header-img"
+    />
+  </div>
+</header>
+
+        <aside class="sidebar">
+            <ul class="menu">
+                <li data-info="1. Zarpazo de Medianoche <br>2. Ronroneo Menta<br>3. Ojo de Ámbar">
+                    🍸 Élixires Felinos <br><small>(Cócteles de Autor)</small>
+                </li>
+                <li data-info="1. Néctar de Maneki<br>2. Niebla de Té de Jengibre<br>3. Velo de Leche Lunar">
+                    🐾 Zarzas Suaves <br><small>(Cócteles Sin Alcohol)</small>
+                </li>
+                <li data-info="1. Fuego de Linterna<br>2. Leche de Tigre<br>3. Garra Azul">
+                    🥃 Bocaditos <br><small>(Shots)</small>
+                </li>
+                <li data-info="1. Chocolate Felino<br>2. El Abrazo del Callejón<br>3. Café Nocturno">
+                    🔥 Pociones Cálidas <br><small>(Bebidas Calientes)</small>
+                </li>
+                <li data-info="1. Manhattan Nocturno<br>2. Beso del Colibrí<br>3. Martini Sombra">
+                    🍸 Cuerpos de Caza <br><small>(Clásicos y Refinados)</small>
+                </li>
+                <li data-info="1. Stout del Callejón<br>2. Doble Malta Persa<br>3. Pata Negra IPA">
+                    🍺 Cervezas Artesanales <br><small>(Cervezas y Maltas)</small>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <div class="card span2">
+                🍔 Platos de Caza (Fuertes)
+                <ul class="menu-list">
+                    <li>🥩 Filete Rugido — Tiras de carne jugosa estilo parrilla.</li>
+                    <li>🐟 Doble Atún Strix — Mix de atún suave y ahumado.</li>
+                    <li>🐔 Pollo Gamer — Dados de pollo con especias ligeras.</li>
+                    <li>🐱 Lomo Pantera Nocturna — Corte oscuro y suculento.</li>
+                    <li>🐉 Garra de Dragón Ahumada — Sabores intensos y neón.</li>
+                    <li>🔥 Costillas del Callejón — Costillas tiernas con glaseado felino.</li>
+                </ul>
+            </div>
+
+
+            <div class="card">
+                🍕 Bocados de Ratón (Aperitivos)
+                <ul class="menu-list">
+                    <li>🐭 Croquetas de Ratón Supremo — Crujientes y doradas.</li>
+                    <li>🧀 Bocaditos Miauliciosos — Cubos de queso suave.</li>
+                    <li>🦴 Colmillos Crujientes — Palitos fritos ligeros.</li>
+                    <li>🌵 Arenas del Desierto — Mix de dips especiados con textura arenosa.</li>
+                </ul>
+            </div>
+
+
+            <div class="card">
+                🍰 Dulces de Bigote (Postres)
+                <ul class="menu-list">
+                    <li>🍰 Pastelito MiauMiau — Mini torta cremosa de vainilla.</li>
+                    <li>🍦 Helado Gatuno — Helado suave sin lactosa.</li>
+                    <li>🧁 Cupcake Ronrón — Cupcake con topping de frutos rojos.</li>
+                    <li>🍫 Garras de Chocolate Neón — Garras dulces con brillo.</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            Todos los derechos reservados © 2025
+        </footer>
+    </div>
+
+    <script>
+        const items = document.querySelectorAll(".menu li");
+        const hoverBox = document.createElement("div");
+        hoverBox.classList.add("hover-box");
+        document.body.appendChild(hoverBox);
+
+        items.forEach(item => {
+            item.addEventListener("mouseenter", () => {
+                hoverBox.innerHTML = item.dataset.info;
+                hoverBox.style.display = "block";
+                const rect = item.getBoundingClientRect();
+                hoverBox.style.left = rect.right + 10 + "px";
+                hoverBox.style.top = rect.top + "px";
+            });
+            item.addEventListener("mouseleave", () => {
+                hoverBox.style.display = "none";
+            });
+        });
+    </script>
+</body>
+
+</html>
